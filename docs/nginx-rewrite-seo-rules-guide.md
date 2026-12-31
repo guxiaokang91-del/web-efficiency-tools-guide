@@ -15,7 +15,7 @@ Nginx 默认不会扫描和解析网站目录下的 `.htaccess` 文件，所有�
 | **单入口 MVC 路由** | `RewriteCond %{REQUEST_FILENAME} !-f`<br>`RewriteCond %{REQUEST_FILENAME} !-d`<br>`RewriteRule ^(.*)$ index.php?s=/$1 [QSA,L]` | `location / { try_files $uri $uri/ /index.php?s=$uri&$args; }` |
 | **文章详情正则重写** | `RewriteRule ^news/([0-9]+)\.html$ show.php?id=$1 [L]` | `rewrite ^/news/([0-9]+)\.html$ /show.php?id=$1 last;` |
 | **旧路径 301 永久重定向** | `RewriteRule ^old/(.*)$ https://www.srzxkj.com/$1 [R=301,L]` | `rewrite ^/old/(.*)$ https://www.srzxkj.com/$1 permanent;` |
-| **废弃目录返回 410 Gone** | `RewriteRule ^sites/(.*)$ - [G,L]` | `location ~* ^/sites(?:/|$) { return 410; }` |
+| **废弃目录返回 410 Gone** | `RewriteRule ^sites/(.*)$ - [G,L]` | `if ($uri ~* "^/sites(?:/|$)") { return 410; }` |
 | **自定义 404 页面** | `ErrorDocument 404 /404.html` | `error_page 404 /404.html;` |
 
 ---
@@ -51,7 +51,7 @@ if ($redirect_canonical = 1) {
 当老站下线成千上万条无用目录或历史死链时，**切忌全部 301 跳转到首页**。使用 `410 Gone` 能明确通知百度与 Google 蜘蛛立即将失效 URL 从索引库移除并释放抓取配额：
 
 ```nginx
-location ~* ^/(?:old-news|archive-2019|sites)(?:/|$) {
+if ($uri ~* "^/(?:old-news|archive-2019|sites)(?:/|$)") {
     return 410;
 }
 ```
@@ -60,7 +60,8 @@ location ~* ^/(?:old-news|archive-2019|sites)(?:/|$) {
 同时保护服务器带宽与网站安全，放行自家域名与主流搜索引擎蜘蛛，并封堵上传目录 WebShell 执行风险：
 
 ```nginx
-location ~* ^/(?:uploads|upload|attachment|d/file)/.*\.php$ {
+# 采用 server 阶段 $uri 拦截，优先于宝塔 enable-php.conf 执行并防 .php/1.jpg PATHINFO 绕过
+if ($uri ~* "^/(?:uploads|upload|attachment|d/file)/.*\.php(?:/|$)") {
     return 403;
 }
 ```
