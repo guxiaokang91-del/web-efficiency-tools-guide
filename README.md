@@ -127,6 +127,8 @@
 
 ---
 
+- [工程土石方（含不规则多边形/等高线/TIN散点/分层报价）计算器](https://www.srzxkj.com/civil-earthwork/) — 遵循 GB 50854 规范的基坑放坡、RTK 散点 TIN 三角网、方格网挖填平衡与多桩号分层造价工具（[实战指南](docs/civil-earthwork-guide.md) | [博客详解](https://jishu.srzxkj.com/jishujingyan/2206.html)）
+
 ## 延伸阅读
 
 - [网页图片优化实战：AVIF 压缩转换与 GIF 动图制作教程](./docs/image-avif-gif-workflow.md)
