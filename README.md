@@ -127,11 +127,28 @@
 
 ---
 
-- [工程土石方（含不规则多边形/等高线/TIN散点/分层报价）计算器](https://www.srzxkj.com/civil-earthwork/) — 遵循 GB 50854 规范的基坑放坡、RTK 散点 TIN 三角网、方格网挖填平衡与多桩号分层造价工具（[实战指南](docs/civil-earthwork-guide.md) | [博客详解](https://jishu.srzxkj.com/jishujingyan/2206.html)）
+## 六、工程与科学计算：土石方算量与结构力学验算
+
+在土木施工算量、结构梁内力复核与课程设计中，借助内置国标规范与矢量绘图的本地计算工具可以避免手工单位换算错位与公式漏项：
+
+### 1. 工程土石方（含不规则多边形/等高线/TIN散点/分层报价）计算器
+- 工具地址：[工程土石方与方格网在线计算器](https://www.srzxkj.com/civil-earthwork/)
+- **适用场景**：遵循 GB 50854 规范的矩形基坑四棱台放坡、任意异形多边形坐标放坡、RTK 散点 Delaunay 三角网（TIN）、方格网挖填平衡及多桩号分层土石混杂造价预算（详见 [工程土石方实战指南](./docs/civil-earthwork-guide.md) | [技术博客详解](https://jishu.srzxkj.com/jishujingyan/2206.html)）。
+
+### 2. 土木结构梁内力弯矩挠度与截面惯性矩计算器
+- 工具地址：[土木结构梁内力弯矩挠度与截面惯性矩计算器](https://www.srzxkj.com/civil-beam/)
+- **适用场景**：建筑楼盖梁、钢结构平台梁与土木结构力学验算，支持矩形、工字/H型钢、混凝土 T 形梁（平行移轴定理）、圆管、箱形梁 5 类截面惯性矩 `Ix` / 截面模量 `Wx` 计算，并一键带入 6 种静定与超静定梁工况，实时绘制剪力图（SFD）与我国土木受拉侧弯矩图（BMD）及 GB 50010/50017 挠度校核。
+- **使用步骤**：
+  1. 打开 [土木结构梁内力与截面惯性矩计算器](https://www.srzxkj.com/civil-beam/)，在模块 A 选择截面类型并输入尺寸，点击「一键将 Ix、Wx 同步带入下方梁内力计算」。
+  2. 在模块 B 选择支座边界工况（简支/悬臂/两端固支/左固右简），选择国标混凝土或钢材弹性模量及允许挠度限值（如 `L/250`、`L/400`）。
+  3. 拖动任意截面探针查看指定位置 `x` 的剪力、弯矩和挠度，并一键复制完整文本结构计算书（详见 [结构梁内力与惯性矩实战指南](./docs/civil-beam-guide.md) 与博客教程 [土木结构梁弯矩剪力挠度与T形截面移轴推导指南](https://jishu.srzxkj.com/jishujingyan/2207.html)）。
+
+---
 
 ## 延伸阅读
 
 - [网页图片优化实战：AVIF 压缩转换与 GIF 动图制作教程](./docs/image-avif-gif-workflow.md)
 - [宝塔 Nginx 伪静态转换与站长 SEO 规则实战指南（.htaccess 迁移 / 301 / 410 死链）](./docs/nginx-rewrite-seo-rules-guide.md)
-
 - [属相、岁数与出生年份三向互查指南：上下200年八字干支年号与特别日子速查](./docs/zodiac-age-almanac-guide.md)
+- [工程土石方（含不规则多边形 / 等高线 / TIN 散点 / 分层报价）实战计算指南](./docs/civil-earthwork-guide.md)
+- [土木结构梁内力（弯矩 / 剪力 / 挠度）与工程截面惯性矩实战计算指南](./docs/civil-beam-guide.md)
